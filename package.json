@@ -1,0 +1,36 @@
+{
+  "name": "costume-holoai",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "HOLO Costume - quản lý cửa hàng, studio cho thuê trang phục: mã từng hiện vật, lịch đồ chống trùng có thời gian giặt, cọc, bàn giao, trả từng phần, bồi thường. Chạy trên 1 máy Windows hoặc trên VPS",
+  "license": "GPL-3.0-or-later",
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter ./apps/* dev",
+    "build": "pnpm --filter @costume/web build && pnpm --filter @costume/server build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "package": "node scripts/package.mjs",
+    "licenses": "node scripts/check-licenses.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "eslint": "^9.39.0",
+    "eslint-plugin-react-hooks": "^7.0.0",
+    "globals": "^16.5.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.0",
+    "vitest": "^4.0.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}

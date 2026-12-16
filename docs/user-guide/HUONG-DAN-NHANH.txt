@@ -1,0 +1,61 @@
+HOLO Costume - HƯỚNG DẪN NHANH
+================================
+
+1. KHỞI ĐỘNG
+   - Bấm biểu tượng "HOLO Costume" trên màn hình. Cửa sổ phần mềm tự mở.
+   - Biểu tượng nhỏ ở khay hệ thống: bấm đúp để mở lại; chuột phải để
+     Sao lưu ngay / Mở thư mục dữ liệu / Mở bằng trình duyệt / Thoát.
+   - Lần đầu: nhập tên cửa hàng, tạo tài khoản chủ (mật khẩu + mã PIN),
+     đọc và tích ô đồng ý điều khoản. Có thể bật dữ liệu mẫu để làm quen.
+
+2. CHUẨN BỊ
+   - Kho đồ > Mẫu & bảng giá: mỗi mẫu có giá giờ / ngày / tuần, cọc, phí quá
+     hạn mỗi ngày, số giờ giặt và phí giặt bẩn, giá bồi thường khi mất, phụ
+     kiện kèm (mỗi phụ kiện có phí khi khách trả thiếu). Tab Bộ trang phục:
+     gom nhiều mẫu thuê cùng nhau.
+   - Kho đồ > Hiện vật: "Thêm nhiều" để nhập một lúc nhiều chiếc nhiều size;
+     mã tự sinh (ví dụ M001-M-01). Chọn các chiếc rồi "In nhãn QR" để dán tem.
+   - Quản trị > Cài đặt: phút ân hạn trả trễ, điều khoản in trên hợp đồng
+     (mẫu, cửa hàng tự rà soát).
+
+3. ĐẶT ĐỒ
+   - F1 hoặc "Tạo đơn thuê": chọn giờ nhận / trả (và giờ hẹn thử nếu có), lọc
+     theo bộ, mẫu, size -> bấm chọn từng hiện vật còn trống. Hoặc mở Lịch đồ
+     và bấm vào ô trống.
+   - Chọn khách (gõ tên / SĐT / CCCD) hoặc thêm khách mới kèm số đo.
+   - "Lưu báo giá" không giữ đồ; "Đặt đồ (giữ lịch)" giữ lịch ngay.
+
+4. BÀN GIAO
+   - Mở ca (Cho thuê > Ca) trước khi thu tiền.
+   - Trong đơn: Thu cọc, Nhận giấy tờ giữ, In hợp đồng.
+   - "Bàn giao đồ": đếm số món (phải khớp), tích đã kiểm tra bản gốc giấy tờ
+     khách, đánh dấu phụ kiện, ghi tình trạng, chụp ảnh. Thiếu cọc thì quản
+     lý nhập PIN để duyệt. Món đang giặt / sửa không giao được.
+
+5. TRONG LÚC THUÊ
+   - Gia hạn (nếu mọi món còn trống), Đổi size từng món, Thêm phụ phí.
+
+6. NHẬN LẠI ĐỒ & QUYẾT TOÁN
+   - "Nhận lại đồ": tích các món khách trả (trả từng phần được), chọn tình
+     trạng từng món (bình thường / bẩn nặng / hư hỏng / mất), bỏ tích phụ kiện
+     khách trả thiếu. Phí được gợi ý theo mẫu; khách đồng ý thì tích ô xác
+     nhận. Phí quá hạn tính tự động theo ngày.
+   - Đồ trả về tự vào Kho đồ > Giặt / sửa. Bấm "Hoàn tất" khi giặt xong để
+     đồ sẵn sàng cho lượt sau.
+   - "Quyết toán & đóng đơn": cấn trừ cọc, hoàn phần cọc dư hoặc thu thêm /
+     ghi nợ. Trả hết giấy tờ giữ trước khi đóng đơn.
+   - Đơn đã đóng chỉ điều chỉnh bằng "Điều chỉnh sau quyết toán" (có lý do).
+
+7. KẾT CA
+   - Cho thuê > Ca > Kết ca > nhập tiền mặt đếm thực tế. Lệch thì ghi chú.
+
+8. SAO LƯU - RẤT QUAN TRỌNG
+   - Phần mềm tự sao lưu mỗi ngày, khi kết ca và khi thoát.
+   - Vào "Sao lưu" đặt THƯ MỤC SAO LƯU NGOÀI (USB, ổ khác, OneDrive...).
+     Đặt mật khẩu sao lưu: dữ liệu có CCCD, số đo của khách.
+   - Dữ liệu nằm tại: %LOCALAPPDATA%\CostumeHoloAI\data
+
+9. GIẤY PHÉP
+   Phần mềm tự do theo GNU GPL v3 hoặc mới hơn (xem LICENSE.txt).
+   Không có bảo hành. Hợp đồng in ra là mẫu tham khảo, không phải tư vấn
+   pháp lý; phiếu in ra không phải hóa đơn điện tử theo quy định thuế.
