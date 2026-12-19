@@ -64,7 +64,7 @@ export default function Assets() {
         title={t('Hiện vật')}
         actions={
           <>
-            <Button variant="outline" disabled={picked.length === 0} onClick={() => printLabels(picked)}>
+            <Button data-tour="assets-labels" variant="outline" disabled={picked.length === 0} onClick={() => printLabels(picked)}>
               <QrCode size={16} /> {t('In nhãn QR')} {picked.length > 0 && `(${picked.length})`}
             </Button>
             <Button variant="outline" onClick={() => void exportXlsx()}>
@@ -72,10 +72,10 @@ export default function Assets() {
             </Button>
             {can('assets.write') && (
               <>
-                <Button variant="outline" onClick={() => setBulk(true)}>
+                <Button data-tour="assets-bulk" variant="outline" onClick={() => setBulk(true)}>
                   <Plus size={16} /> {t('Thêm nhiều')}
                 </Button>
-                <Button onClick={() => setEdit({})}>
+                <Button data-tour="assets-add" onClick={() => setEdit({})}>
                   <Plus size={16} /> {t('Thêm hiện vật')}
                 </Button>
               </>
@@ -85,7 +85,7 @@ export default function Assets() {
       >
         {t('Mỗi hiện vật là một chiếc cụ thể có mã riêng; lịch thuê và chống trùng tính theo từng hiện vật.')}
       </PageHeader>
-      <div className="grid gap-2 sm:grid-cols-3 lg:grid-cols-6">
+      <div data-tour="assets-filter" className="grid gap-2 sm:grid-cols-3 lg:grid-cols-6">
         <Input placeholder={t('Mã, tên mẫu, màu…')} value={q} onChange={(e) => setQ(e.target.value)} />
         <Select value={typeId} onChange={(e) => setTypeId(e.target.value)}>
           <option value="">{t('Mọi mẫu')}</option>
@@ -115,6 +115,7 @@ export default function Assets() {
         <BranchSelect value={branchId} onChange={setBranchId} />
       </div>
       <Table
+        tour="assets-list"
         rows={rows}
         rowKey={(r) => r.id}
         onRow={(r) => setSp({ id: r.id })}
@@ -230,6 +231,7 @@ function AssetForm({ asset, onClose }: { asset: any | null; onClose: () => void 
       open
       size="lg"
       onClose={onClose}
+      tour="asset-form"
       title={asset ? t('Sửa hiện vật {code}', { code: asset.code }) : t('Thêm hiện vật')}
       footer={
         <>
@@ -325,6 +327,7 @@ function BulkForm({ onClose }: { onClose: () => void }) {
       open
       size="lg"
       onClose={onClose}
+      tour="asset-form"
       title={t('Thêm nhiều hiện vật')}
       footer={
         created ? (

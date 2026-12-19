@@ -111,7 +111,7 @@ export default function Rentals() {
           </>
         }
       />
-      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-6">
+      <div data-tour="rentals-filter" className="grid gap-2 sm:grid-cols-2 lg:grid-cols-6">
         <Input className="lg:col-span-2" placeholder={t('Số hợp đồng, khách, SĐT, mã hiện vật…')} value={q} onChange={(e) => (setQ(e.target.value), setOffset(0))} />
         <Select value={view === 'overdue' ? 'overdue' : status} onChange={(e) => (e.target.value === 'overdue' ? setFilter('view', 'overdue') : setFilter('status', e.target.value))}>
           <option value="">{t('Mọi trạng thái')}</option>
@@ -127,6 +127,7 @@ export default function Rentals() {
         <Input type="date" value={to} title={t('Đến ngày')} onChange={(e) => (setTo(e.target.value), setOffset(0))} />
       </div>
       <Table
+        tour="rentals-list"
         rows={list.data?.items ?? []}
         rowKey={(r) => r.id}
         onRow={(r) => nav(`/rentals/${r.id}`)}

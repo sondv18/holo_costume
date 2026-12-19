@@ -28,13 +28,13 @@ export default function Customers() {
         title={t('Khách hàng & công nợ')}
         actions={
           can('customers.write') && (
-            <Button onClick={() => setEdit('new')}>
+            <Button data-tour="customers-add" onClick={() => setEdit('new')}>
               <Plus size={16} /> {t('Thêm khách')}
             </Button>
           )
         }
       />
-      <div className="mb-3 flex items-center gap-3">
+      <div data-tour="customers-search" className="mb-3 flex items-center gap-3">
         <Input
           className="w-72"
           placeholder={t('Tên, SĐT, CCCD…')}
@@ -138,6 +138,7 @@ export function CustomerForm({ customer, onClose, onSaved }: { customer: any | n
     <Modal
       open
       onClose={onClose}
+      tour="customer-form"
       title={customer ? t('Sửa khách: {name}', { name: customer.name }) : t('Thêm khách hàng')}
       footer={
         <Button onClick={() => void save()} loading={busy} disabled={!f.name.trim()}>

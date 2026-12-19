@@ -54,7 +54,7 @@ export default function Care() {
         title={t('Giặt / sửa')}
         actions={
           can('care.write') && (
-            <Button onClick={() => setCreating(true)}>
+            <Button data-tour="care-add" onClick={() => setCreating(true)}>
               <Plus size={16} /> {t('Tạo phiếu giặt / sửa')}
             </Button>
           )
@@ -62,7 +62,7 @@ export default function Care() {
       >
         {t('Đồ khách trả tự vào hàng giặt / sửa. Hiện vật chưa hoàn tất phiếu thì không giao được cho khách.')}
       </PageHeader>
-      <div className="flex flex-wrap gap-2">
+      <div data-tour="care-filter" className="flex flex-wrap gap-2">
         <div className="w-60">
           <Select value={status} onChange={(e) => setStatus(e.target.value)}>
             <option value="planned,in_progress">{t('Chưa xong')}</option>
@@ -84,6 +84,7 @@ export default function Care() {
       </div>
       {sel && <Alert kind="info">{t('Đang xem phiếu {code}', { code: sel.code })}</Alert>}
       <Table
+        tour="care-list"
         rows={list.data ?? []}
         rowKey={(r) => r.id}
         onRow={(r) => setSp({ id: r.id })}

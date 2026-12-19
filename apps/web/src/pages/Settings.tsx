@@ -10,6 +10,7 @@ import { QrImage } from '../components/QrImage.tsx';
 import { ChangePassword } from './Users.tsx';
 import { Button, Card, Checkbox, Field, Input, MoneyInput, PageHeader, Select, Textarea } from '../components/ui.tsx';
 import { Appearance } from '../components/Appearance.tsx';
+import { OnboardingSettingsCard } from '../onboarding/index.ts';
 
 export default function Settings() {
   const can = useApp((s) => s.can);
@@ -25,6 +26,7 @@ export default function Settings() {
     return (
       <div className="space-y-4">
         <PageHeader title={t('Cài đặt')} />
+        <OnboardingSettingsCard />
         <Appearance />
         <ChangePassword />
       </div>
@@ -50,14 +52,15 @@ export default function Settings() {
       <PageHeader
         title={t('Cài đặt')}
         actions={
-          <Button onClick={() => void save()} loading={busy}>
+          <Button data-tour="settings-save" onClick={() => void save()} loading={busy}>
             {t('Lưu cài đặt')}
           </Button>
         }
       />
       <div className="grid gap-4 lg:grid-cols-2">
+        <OnboardingSettingsCard />
         <Appearance />
-        <Card title={t('Thông tin cửa hàng (in trên hợp đồng)')}>
+        <Card tour="settings-store" title={t('Thông tin cửa hàng (in trên hợp đồng)')}>
           <div className="space-y-3">
             <Field label={t('Tên cửa hàng')}>
               <Input value={f.name} onChange={set('name')} />
@@ -79,7 +82,7 @@ export default function Settings() {
             <div className="text-xs text-slate-500">{t('Múi giờ cửa hàng: {tz} (lấy theo máy tính lúc thiết lập).', { tz: f.timezone })}</div>
           </div>
         </Card>
-        <Card title={t('Hợp đồng & in ấn')}>
+        <Card tour="settings-contract" title={t('Hợp đồng & in ấn')}>
           <div className="space-y-3">
             <Field label={t('Điều khoản hợp đồng thuê trang phục (in trong hợp đồng)')} hint={t('Mỗi dòng một điều khoản. Để trống sẽ dùng điều khoản mẫu; hãy tự rà soát cho phù hợp pháp luật và thực tế cửa hàng.')}>
               <Textarea rows={8} value={f.contractTerms ?? ''} onChange={set('contractTerms')} />
@@ -95,7 +98,7 @@ export default function Settings() {
             <Checkbox checked={f.showQrOnReceipt} onChange={(v) => setF({ ...f, showQrOnReceipt: v })} label={t('In mã VietQR trên hợp đồng (để khách chuyển khoản)')} />
           </div>
         </Card>
-        <Card title={t('Tài khoản nhận chuyển khoản (VietQR)')}>
+        <Card tour="settings-bank" title={t('Tài khoản nhận chuyển khoản (VietQR)')}>
           <div className="space-y-3">
             <Field label={t('Ngân hàng')}>
               <Select value={f.bankBin ?? ''} onChange={set('bankBin')}>

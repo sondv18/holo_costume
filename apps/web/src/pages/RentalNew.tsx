@@ -118,7 +118,7 @@ export default function RentalNew() {
   return (
     <div className="space-y-4">
       <PageHeader title={t('Tạo đơn thuê')}>{t('Chọn thời gian thuê, hệ thống chỉ cho chọn hiện vật còn trống (đã tính thời gian giặt).')}</PageHeader>
-      <Card title={t('1. Thời gian thuê')}>
+      <Card tour="rental-new-time" title={t('1. Thời gian thuê')}>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <Field label={t('Nhận đồ lúc')}>
             <DateTimeInput value={startAt} onChange={(v) => (setStartAt(v), v && endAt && endAt <= v && setEndAt(v + DAY_MS))} />
@@ -135,7 +135,7 @@ export default function RentalNew() {
         </div>
       </Card>
 
-      <Card title={t('2. Chọn đồ')}>
+      <Card tour="rental-new-assets" title={t('2. Chọn đồ')}>
         <div className="mb-3 grid gap-2 sm:grid-cols-3 lg:grid-cols-6">
           <Select value={setId} onChange={(e) => (setSetId(e.target.value), setTypeId(''))}>
             <option value="">{t('Không theo bộ')}</option>
@@ -213,7 +213,7 @@ export default function RentalNew() {
         </div>
       </Card>
 
-      <Card title={t('3. Khách hàng')}>
+      <Card tour="rental-new-customer" title={t('3. Khách hàng')}>
         {customer ? (
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -253,7 +253,7 @@ export default function RentalNew() {
         )}
       </Card>
 
-      <Card title={t('4. Tiền cọc, giảm giá, dịp sử dụng')}>
+      <Card tour="rental-new-terms" title={t('4. Tiền cọc, giảm giá, dịp sử dụng')}>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <Field label={t('Tiền cọc yêu cầu')}>
             <MoneyInput value={deposit ?? depositDefault} onChange={setDeposit} />
@@ -273,7 +273,7 @@ export default function RentalNew() {
         </div>
       </Card>
 
-      <Card>
+      <Card tour="rental-new-submit">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
             {chosen.length ? (

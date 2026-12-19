@@ -13,7 +13,7 @@ export function Appearance() {
   const [menu, setMn] = useState<MenuKey>(getMenu);
   const navLayout = useApp((s) => s.navLayout);
   return (
-    <Card title={t('Giao diện')}>
+    <Card tour="settings-appearance" title={t('Giao diện')}>
       <div className="space-y-5">
         <Switch
           checked={mode === 'dark'}

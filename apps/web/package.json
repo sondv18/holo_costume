@@ -12,6 +12,7 @@
   "dependencies": {
     "@costume/shared": "workspace:*",
     "@tanstack/react-query": "^5.90.0",
+    "driver.js": "^1.14.0",
     "lucide-react": "^0.540.0",
     "qrcode": "^1.5.4",
     "react": "^19.2.0",

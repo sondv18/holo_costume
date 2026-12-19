@@ -163,7 +163,7 @@ export function QtyInput({ value, onChange, allowDecimal = true, className, auto
   );
 }
 
-export function Modal({ open, onClose, title, children, footer, size = 'md', closeOnEsc = true }: { open: boolean; onClose: () => void; title: ReactNode; children: ReactNode; footer?: ReactNode; size?: 'sm' | 'md' | 'lg' | 'xl'; closeOnEsc?: boolean }) {
+export function Modal({ open, onClose, title, children, footer, size = 'md', closeOnEsc = true, tour }: { open: boolean; onClose: () => void; title: ReactNode; children: ReactNode; footer?: ReactNode; size?: 'sm' | 'md' | 'lg' | 'xl'; closeOnEsc?: boolean; /** data-tour cho module Hướng dẫn */ tour?: string }) {
   useEffect(() => {
     if (!open || !closeOnEsc) return;
     const h = (e: KeyboardEvent) => {
@@ -179,7 +179,7 @@ export function Modal({ open, onClose, title, children, footer, size = 'md', clo
   const w = size === 'sm' ? 'max-w-sm' : size === 'lg' ? 'max-w-3xl' : size === 'xl' ? 'max-w-5xl' : 'max-w-lg';
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 p-2 lg:p-4 lg:pt-[6vh]" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className={cx('flex max-h-full w-full flex-col rounded-xl bg-white shadow-xl', w)} role="dialog" aria-modal="true">
+      <div data-tour={tour} className={cx('flex max-h-full w-full flex-col rounded-xl bg-white shadow-xl', w)} role="dialog" aria-modal="true">
         <div className="flex shrink-0 items-center justify-between border-b border-slate-200 px-4 py-3 lg:px-5">
           <h2 className="text-lg font-semibold">{title}</h2>
           <button className="rounded p-1 text-slate-500 hover:bg-slate-100" onClick={onClose} aria-label={t('Đóng')}>
@@ -193,9 +193,9 @@ export function Modal({ open, onClose, title, children, footer, size = 'md', clo
   );
 }
 
-export function Card({ title, actions, children, className }: { title?: ReactNode; actions?: ReactNode; children: ReactNode; className?: string }) {
+export function Card({ title, actions, children, className, tour }: { title?: ReactNode; actions?: ReactNode; children: ReactNode; className?: string; /** data-tour cho module Hướng dẫn */ tour?: string }) {
   return (
-    <section className={cx('rounded-xl border border-slate-200 bg-white', className)}>
+    <section data-tour={tour} className={cx('rounded-xl border border-slate-200 bg-white', className)}>
       {(title || actions) && (
         <div className="flex items-center justify-between gap-2 border-b border-slate-100 px-4 py-3">
           <h3 className="font-semibold">{title}</h3>
@@ -239,14 +239,14 @@ export interface Column<T> {
   /** Điện thoại: cột làm tiêu đề thẻ (mặc định cột đầu tiên). */
   primary?: boolean;
 }
-export function Table<T>({ rows, columns, onRow, empty, rowKey }: { rows: T[]; columns: Column<T>[]; onRow?: (r: T) => void; empty?: ReactNode; rowKey: (r: T) => string }) {
+export function Table<T>({ rows, columns, onRow, empty, rowKey, tour }: { rows: T[]; columns: Column<T>[]; onRow?: (r: T) => void; empty?: ReactNode; rowKey: (r: T) => string; /** data-tour cho module Hướng dẫn (gắn cả bố cục điện thoại và máy tính) */ tour?: string }) {
   const emptyText = empty ?? t('Chưa có dữ liệu');
   const first = columns.find((c) => c.primary) ?? columns[0];
   const rest = columns.filter((c) => c !== first);
   return (
     <>
       {/* Điện thoại: mỗi dòng một thẻ (cột đầu làm tiêu đề, các cột còn lại dạng nhãn: giá trị) */}
-      <div className="space-y-2 lg:hidden">
+      <div data-tour={tour} className="space-y-2 lg:hidden">
         {rows.length === 0 && <div className="rounded-xl border border-slate-200 bg-white px-3 py-8 text-center text-sm text-slate-400">{emptyText}</div>}
         {rows.map((r) => (
           <div key={rowKey(r)} className={cx('rounded-xl border border-slate-200 bg-white p-3 text-sm', onRow && 'cursor-pointer active:bg-brand-50')} onClick={onRow ? () => onRow(r) : undefined}>
@@ -266,7 +266,7 @@ export function Table<T>({ rows, columns, onRow, empty, rowKey }: { rows: T[]; c
           </div>
         ))}
       </div>
-    <div className="hidden overflow-x-auto rounded-xl border border-slate-200 bg-white lg:block">
+    <div data-tour={tour} className="hidden overflow-x-auto rounded-xl border border-slate-200 bg-white lg:block">
       <table className="w-full text-sm">
         <thead className="bg-slate-50 text-left text-xs uppercase text-slate-500">
           <tr>

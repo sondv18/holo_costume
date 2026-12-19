@@ -90,7 +90,7 @@ export default function RentalDetail() {
           <StatusBadge status={st} overdue={r.overdue} />
           {r.overdue && <span className="text-sm text-red-600">{t('Quá hạn {d}', { d: duration(Date.now() - r.endAt) })}</span>}
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div data-tour="rental-actions" className="flex flex-wrap gap-2">
           {st === 'quote' && can('rentals.create') && <Button onClick={() => void confirmQuote()}>{t('Xác nhận đặt đồ')}</Button>}
           {st === 'reserved' && can('rentals.handover') && <Button onClick={() => setDlg('handover')}>{t('Bàn giao đồ')}</Button>}
           {st === 'active' && can('rentals.return') && <Button onClick={() => setDlg('return')}>{t('Nhận lại đồ')}</Button>}
@@ -152,7 +152,7 @@ export default function RentalDetail() {
       {st === 'cancelled' && <Alert kind="warn">{t('Đơn đã hủy. Lý do: {reason}', { reason: r.cancelReason ?? '' })}</Alert>}
       {r.note && <Alert kind="info">{r.note}</Alert>}
 
-      <Card title={t('Các món trong đơn')}>
+      <Card tour="rental-items" title={t('Các món trong đơn')}>
         <Table
           rows={r.items}
           rowKey={(i: any) => i.id}
@@ -212,14 +212,14 @@ export default function RentalDetail() {
         )}
       </Card>
 
-      <div className="grid grid-cols-2 gap-2 lg:grid-cols-5">
+      <div data-tour="rental-payments" className="grid grid-cols-2 gap-2 lg:grid-cols-5">
         <MoneyBox label={t('Tiền thuê')} value={m.baseMinor} />
         <MoneyBox label={t('Phụ phí')} value={m.chargesMinor} />
         <MoneyBox label={t('Giảm giá')} value={m.discountMinor ? -m.discountMinor : 0} sub={r.discountReason} />
         <MoneyBox label={t('Đã thanh toán')} value={m.paidMinor} />
         <MoneyBox label={t('Còn phải thu')} value={m.balanceMinor} strong={m.balanceMinor > 0} bold />
       </div>
-      <div className="grid grid-cols-2 gap-2 lg:grid-cols-5">
+      <div data-tour="rental-payments" className="grid grid-cols-2 gap-2 lg:grid-cols-5">
         <MoneyBox label={t('Cọc yêu cầu')} value={r.depositRequiredMinor} />
         <MoneyBox label={t('Cọc đang giữ')} value={m.depositHeldMinor} strong={m.depositHeldMinor < r.depositRequiredMinor && ['reserved', 'active'].includes(st)} />
         <div className="col-span-2 flex flex-wrap items-center gap-2 lg:col-span-3">

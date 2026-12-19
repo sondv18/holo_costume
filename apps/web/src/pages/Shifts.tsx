@@ -115,6 +115,7 @@ export default function Shifts() {
       <PageHeader title={t('Ca làm việc')}>{t('Mở ca trước khi thu chi tiền; kết ca để đối chiếu tiền mặt.')}</PageHeader>
       {cur.data ? (
         <Card
+          tour="shifts-current"
           title={
             <span>
               {t('Ca hiện tại')} · {cur.data.cashierName} · {t('mở lúc {time}', { time: dt(cur.data.openedAt) })}
@@ -138,7 +139,7 @@ export default function Shifts() {
           <ShiftSummaryView s={cur.data} />
         </Card>
       ) : (
-        <Card title={t('Chưa có ca đang mở')}>
+        <Card tour="shifts-current" title={t('Chưa có ca đang mở')}>
           {can('shifts.open_close') ? (
             <div className="flex items-end gap-3">
               <Field label={t('Tiền mặt đầu ca')} className="min-w-0 flex-1 lg:w-64 lg:flex-none">
@@ -159,6 +160,7 @@ export default function Shifts() {
         <DateRange value={range} onChange={setRange} />
       </div>
       <Table
+        tour="shifts-history"
         rows={list.data ?? []}
         rowKey={(r) => r.id}
         onRow={async (r) => setView(await api.get(`/shifts/${r.id}`))}

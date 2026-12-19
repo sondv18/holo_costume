@@ -32,7 +32,7 @@ export default function Reports() {
         title={t('Báo cáo')}
         actions={
           <>
-            <Button variant="outline" onClick={() => void exp('xlsx')}>
+            <Button data-tour="reports-export" variant="outline" onClick={() => void exp('xlsx')}>
               <FileSpreadsheet size={16} /> Excel
             </Button>
             <Button variant="outline" onClick={() => void exp('csv')}>
@@ -43,20 +43,21 @@ export default function Reports() {
       >
         {t('Doanh thu ghi nhận khi khách trả đủ đồ: tiền thuê + phụ phí − giảm giá. Lợi nhuận đã trừ chi phí giặt, sửa và cộng tiền bán thanh lý.')}
       </PageHeader>
-      <div className="flex flex-wrap items-center gap-3">
+      <div data-tour="reports-filter" className="flex flex-wrap items-center gap-3">
         <DateRange value={range} onChange={setRange} />
         <div className="w-56">
           <BranchSelect value={branchId} onChange={setBranchId} />
         </div>
       </div>
       {s && (
-        <div className="grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-4">
+        <div data-tour="reports-stats" className="grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-4">
           <Stat label={t('Doanh thu')} value={money(s.revenueMinor)} sub={t('{n} đơn · tiền thuê {base} · phụ phí {charges}', { n: s.rentals, base: money(s.baseMinor), charges: money(s.chargesMinor) })} />
           <Stat label={t('Giảm giá')} value={money(s.discountMinor)} />
           <Stat label={t('Chi phí giặt, sửa')} value={money(s.careCostMinor)} sub={t('Bán thanh lý {n} món: {amount}', { n: s.salesCount, amount: money(s.salesMinor) })} />
           <Stat label={t('Lợi nhuận')} value={money(s.profitMinor)} tone="green" />
         </div>
       )}
+      <div data-tour="reports-tabs">
       <Tabs
         value={kind}
         onChange={setKind}
@@ -68,6 +69,7 @@ export default function Reports() {
           { value: 'debts', label: t('Công nợ khách hàng') },
         ]}
       />
+      </div>
       {kind === 'assets' && (
         <Table
           rows={rows}

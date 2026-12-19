@@ -228,5 +228,6 @@ const en: Record<string, string> = {
   'Giá trị': 'Value',
   'Người hủy/duyệt': 'Voided/approved by',
   'Lý do': 'Reason',
+  'Hướng dẫn': 'Guide',
 };
 export default en;

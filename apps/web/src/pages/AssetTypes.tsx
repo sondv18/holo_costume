@@ -25,11 +25,11 @@ export default function AssetTypes() {
         actions={
           can('assets.write') &&
           (tab === 'types' ? (
-            <Button onClick={() => setEdit({})}>
+            <Button data-tour="asset-types-add" onClick={() => setEdit({})}>
               <Plus size={16} /> {t('Thêm mẫu')}
             </Button>
           ) : (
-            <Button onClick={() => setEditSet({})}>
+            <Button data-tour="asset-sets-add" onClick={() => setEditSet({})}>
               <Plus size={16} /> {t('Thêm bộ trang phục')}
             </Button>
           ))
@@ -37,6 +37,7 @@ export default function AssetTypes() {
       >
         {t('Mỗi mẫu có nhiều hiện vật theo size, màu. Giá thuê tính theo tuần → ngày → giờ; sau khi trả, hiện vật được giữ lịch thêm thời gian giặt.')}
       </PageHeader>
+      <div data-tour="asset-types-tabs">
       <Tabs
         value={tab}
         onChange={setTab}
@@ -45,8 +46,10 @@ export default function AssetTypes() {
           { value: 'sets', label: t('Bộ trang phục') },
         ]}
       />
+      </div>
       {tab === 'types' ? (
         <Table
+          tour="asset-types-list"
           rows={list.data ?? []}
           rowKey={(r) => r.id}
           onRow={can('assets.write') ? (r) => setEdit(r) : undefined}
@@ -154,6 +157,7 @@ function TypeForm({ type, onClose }: { type: any | null; onClose: () => void }) 
       open
       size="lg"
       onClose={onClose}
+      tour="asset-type-form"
       title={type ? t('Sửa mẫu') : t('Thêm mẫu')}
       footer={
         <>
