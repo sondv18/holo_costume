@@ -3,16 +3,17 @@
 import { epochToZonedInput, zonedDateTimeToEpoch } from '@costume/shared';
 import { tz } from '../lib/format.ts';
 import { Input } from './ui.tsx';
+import { LocalDateTimeInput } from './TimeInput.tsx';
 
+/** Ô ngày + ô giờ 24h (không dùng datetime-local: trình duyệt tiếng Việt hiện kiểu 12 giờ). `min` chặn theo ngày. */
 export function DateTimeInput({ value, onChange, min, className, disabled }: { value: number | null; onChange: (v: number | null) => void; min?: number; className?: string; disabled?: boolean }) {
   return (
-    <Input
-      type="datetime-local"
+    <LocalDateTimeInput
       className={className}
       disabled={disabled}
       value={value ? epochToZonedInput(value, tz()) : ''}
-      min={min ? epochToZonedInput(min, tz()) : undefined}
-      onChange={(e) => onChange(e.target.value ? zonedDateTimeToEpoch(e.target.value, tz()) : null)}
+      min={min ? epochToZonedInput(min, tz()).slice(0, 10) : undefined}
+      onChange={(v) => onChange(v ? zonedDateTimeToEpoch(v, tz()) : null)}
     />
   );
 }

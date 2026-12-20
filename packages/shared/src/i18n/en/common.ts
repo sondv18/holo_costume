@@ -190,5 +190,7 @@ const en: Record<string, string> = {
   'Đơn hủy ({n})': 'Voided sales ({n})',
   'Thu ngân ký': 'Cashier signature',
   'Quản lý ký': 'Manager signature',
+  'Giờ': 'Hour',
+  'Phút': 'Minute',
 };
 export default en;
