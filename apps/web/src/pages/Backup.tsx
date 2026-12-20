@@ -105,7 +105,7 @@ export default function Backup() {
         {can('settings.manage') && !server && (
           <Card title={t('Sao lưu ra thư mục ngoài')}>
             <div className="space-y-2">
-              <Field label={t('Đường dẫn thư mục (USB, ổ D:, thư mục Google Drive/OneDrive…)')} hint={t('VD: E:\\SaoLuuPOS hoặc C:\\Users\\Ten\\OneDrive\\SaoLuuPOS')}>
+              <Field label={t('Đường dẫn thư mục (USB, ổ D:, thư mục Google Drive/OneDrive…)')} hint={t('VD: E:\\SaoLuuCostume hoặc C:\\Users\\Ten\\OneDrive\\SaoLuuCostume')}>
                 <Input value={extDir ?? settings.data?.backupExternalDir ?? ''} onChange={(e) => setExtDir(e.target.value)} />
               </Field>
               <Button size="sm" onClick={() => void saveExt()}>

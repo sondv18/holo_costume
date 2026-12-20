@@ -141,7 +141,7 @@ const en: Record<string, string> = {
   'bản sao lưu mới nhất ở danh sách bên dưới để cất về máy.': 'on the latest backup in the list below to keep a copy on your computer.',
   'Sao lưu ra thư mục ngoài': 'Backup to external folder',
   'Đường dẫn thư mục (USB, ổ D:, thư mục Google Drive/OneDrive…)': 'Folder path (USB, D: drive, Google Drive/OneDrive folder…)',
-  'VD: E:\\SaoLuuPOS hoặc C:\\Users\\Ten\\OneDrive\\SaoLuuPOS': 'E.g. E:\\POSBackup or C:\\Users\\Name\\OneDrive\\POSBackup',
+  'VD: E:\\SaoLuuCostume hoặc C:\\Users\\Ten\\OneDrive\\SaoLuuCostume': 'E.g. E:\\CostumeBackup or C:\\Users\\Name\\OneDrive\\CostumeBackup',
   'Mã hóa bản sao lưu (tùy chọn)': 'Backup encryption (optional)',
   'Nếu quên mật khẩu này, sẽ KHÔNG thể khôi phục các bản sao lưu đã mã hóa. Hãy ghi lại ở nơi an toàn.':
     'If you forget this password, encrypted backups CANNOT be restored. Keep it somewhere safe.',
