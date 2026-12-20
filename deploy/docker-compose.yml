@@ -5,7 +5,7 @@
 # Cập nhật:  docker compose pull && docker compose up -d
 services:
   costume:
-    image: ghcr.io/sondv18/holo_costume:${CO_VERSION:-2}
+    image: ghcr.io/sondv18/holo_costume:${CO_VERSION:-0}
     restart: unless-stopped
     environment:
       CO_PUBLIC_HOSTS: ${CO_DOMAIN:?Khai báo CO_DOMAIN trong file .env}

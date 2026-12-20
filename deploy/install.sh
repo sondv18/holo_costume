@@ -20,7 +20,7 @@ if [ ! -f .env ]; then
   read -rp "Tên miền dùng cho HOLO Costume (đã trỏ bản ghi A về IP máy này), vd. thuedo.cuahang.vn: " DOMAIN
   DOMAIN=$(echo "$DOMAIN" | sed -E 's#^https?://##; s#/.*$##' | tr 'A-Z' 'a-z')
   [ -n "$DOMAIN" ] || { echo "Chưa nhập tên miền"; exit 1; }
-  printf 'CO_DOMAIN=%s\nPOS_VERSION=2\nTZ=Asia/Ho_Chi_Minh\n' "$DOMAIN" > .env
+  printf 'CO_DOMAIN=%s\nCO_VERSION=0\nTZ=Asia/Ho_Chi_Minh\n' "$DOMAIN" > .env
 fi
 curl -fsSL "$RAW/docker-compose.yml" -o docker-compose.yml
 curl -fsSL "$RAW/Caddyfile" -o Caddyfile
