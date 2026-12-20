@@ -7,7 +7,8 @@ import { Link, useSearchParams } from 'react-router';
 import { Plus } from 'lucide-react';
 import { ASSET_CONDITIONS, CARE_KINDS, DAY_MS } from '@costume/shared';
 import { api, errMsg } from '../lib/api.ts';
-import { careKindLabel, conditionLabel, dt, money } from '../lib/format.ts';
+import { careKindLabel, conditionLabel, dt } from '../lib/format.ts';
+import { careCostText } from '../lib/careCost.ts';
 import { toast, useApp } from '../lib/store.ts';
 import { t } from '../lib/i18n.ts';
 import { Alert, Badge, Button, Field, Input, Modal, MoneyInput, PageHeader, Select, Table } from '../components/ui.tsx';
@@ -133,7 +134,7 @@ export default function Care() {
               </span>
             ),
           },
-          { key: 'm', header: t('Chi phí'), align: 'right', render: (r) => (r.status === 'done' ? money(r.costMinor) : `~${money(r.estimatedCostMinor)}`) },
+          { key: 'm', header: t('Chi phí'), align: 'right', render: (r) => careCostText(r) },
           { key: 'st', header: t('Trạng thái'), render: (r) => <Badge color={STATUS[r.status]?.[1] ?? 'slate'}>{t(STATUS[r.status]?.[0] ?? r.status)}</Badge> },
           {
             key: 'a',
