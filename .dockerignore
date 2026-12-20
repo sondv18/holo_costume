@@ -9,6 +9,7 @@ data
 launcher
 installer
 docs
+!docs/user-guide/HUONG-DAN-NHANH.txt
 tests
 *.db
 *.log

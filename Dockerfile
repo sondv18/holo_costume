@@ -12,6 +12,7 @@ COPY packages/shared/package.json packages/shared/
 RUN pnpm install --frozen-lockfile
 COPY apps apps
 COPY packages packages
+COPY docs docs
 COPY scripts scripts
 RUN pnpm build && node scripts/check-licenses.mjs --out apps/server/dist/THIRD_PARTY_LICENSES.txt
 
