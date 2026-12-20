@@ -22,6 +22,7 @@ import {
   segmentForRoute,
   startStepForRoute,
   stepCounter,
+  gatedSteps,
   stepsForDevice,
   tourStatus,
   toursForRoute,
@@ -30,7 +31,7 @@ import {
 import { compareVersions, pendingWhatsNew } from './version.ts';
 import { CHECKLIST, CHECKLIST_PERM, FULL_JOURNEY, JOURNEYS, TOURS } from './tours/index.ts';
 import EN from './i18n.en.ts';
-import type { TourDef, Viewer } from './types.ts';
+import type { TourDef, TourStep, Viewer } from './types.ts';
 
 const memKV = (): KV & { m: Map<string, string> } => {
   const m = new Map<string, string>();
@@ -213,6 +214,30 @@ describe('Hành trình liền mạch qua nhiều màn', () => {
     expect(resumePosition(tech, r('assets', 1), true, FULL_JOURNEY.id)).toBeNull();
     expect(resumePosition(segs, r('assets', 1), true, 'khac')).toBeNull();
     expect(resumePosition(segs, null, true, FULL_JOURNEY.id)).toBeNull();
+  });
+
+  it('bước chờ mở bản ghi vẫn tính vào tổng, chỉ ngay sau bước có advanceWhen', () => {
+    const x = { id: 'x', title: 'X', routes: ['/rentals'], steps: [] } as unknown as TourDef;
+    const steps = [
+      { title: 'Danh sách', target: 'list' },
+      { title: 'Bấm vào một đơn', target: 'row', advanceWhen: { appear: 'rental-detail' } },
+      { title: 'Chi tiết', target: 'rental-detail', optional: true },
+      { title: 'Bàn giao', target: 'handover', optional: true },
+      { title: 'Lọc', target: 'filter' },
+      { title: 'Ghi chú', target: 'note', optional: true },
+    ] as TourStep[];
+    expect([...gatedSteps(x, steps)]).toEqual([2, 3]);
+    // tổng không đổi khi bước chờ hiện ra; bấm Tiếp không mở đơn thì mới bỏ khỏi tổng
+    expect(stepCounter(6, new Set([5]), 1)).toEqual({ current: 2, total: 5 });
+    expect(stepCounter(6, new Set([5]), 2)).toEqual({ current: 3, total: 5 });
+    expect(stepCounter(6, new Set([2, 3, 5]), 4)).toEqual({ current: 3, total: 3 });
+  });
+
+  it('tour Giao / nhận đồ: các bước trong đơn thuê là bước chờ mở đơn', () => {
+    const h = tour('handover');
+    const steps = stepsForDevice(h, true);
+    const gated = [...gatedSteps(h, steps)].map((i) => steps[i]!.target);
+    expect(gated).toEqual(['rental-actions', 'rental-items', 'rental-payments']);
   });
 
   it('bộ đếm bước không tính bước bị bỏ qua', () => {
