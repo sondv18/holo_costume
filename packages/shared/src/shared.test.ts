@@ -8,6 +8,8 @@ import {
   parseMoney,
   parseQty,
   formatQty,
+  formatMoney,
+  formatNumber,
   ratioBp,
   toBaseQty,
   normalizeSearch,
@@ -20,6 +22,12 @@ import {
 } from './index.ts';
 
 describe('money & qty', () => {
+  it('không hiện -0 ₫ khi số tiền là -0', () => {
+    expect(formatMoney(-0)).toBe('0 ₫');
+    expect(formatMoney(-1 * 0)).toBe('0 ₫');
+    expect(formatNumber(-0)).toBe('0');
+    expect(formatMoney(-5000)).toMatch(/^-5\.000 ₫$/);
+  });
   it('làm tròn half-up', () => {
     expect(divRoundHalfUp(5n, 2n)).toBe(3n);
     expect(divRoundHalfUp(4n, 2n)).toBe(2n);

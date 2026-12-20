@@ -162,10 +162,11 @@ export function computeOrder(lines: PricedLine[], orderDiscountMinor: number): C
 
 const vnd = new Intl.NumberFormat('vi-VN');
 export function formatMoney(minor: number): string {
-  return `${vnd.format(minor)} ₫`;
+  // `|| 0` bỏ số âm 0 (-0 từ phép đổi dấu / làm tròn) để không hiện "-0 ₫".
+  return `${vnd.format(minor || 0)} ₫`;
 }
 export function formatNumber(n: number): string {
-  return vnd.format(n);
+  return vnd.format(n || 0);
 }
 
 /** 1500 -> "1,5"; 3000 -> "3" */
