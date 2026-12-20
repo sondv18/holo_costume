@@ -274,3 +274,9 @@ export function readBackupFile(ctx: AppContext, name: string): Buffer {
   if (!fs.existsSync(f)) throw badRequest('Không tìm thấy file sao lưu');
   return fs.readFileSync(f);
 }
+
+/** Ngày theo giờ máy chạy phần mềm, dạng yyyymmdd (tên file nhật ký; không dùng toISOString vì đó là giờ UTC). */
+export function localDay(d = new Date()): string {
+  const p = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}`;
+}

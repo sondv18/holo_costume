@@ -20,7 +20,7 @@ import { AppContext, type ServerOptions } from './core/context.ts';
 import { randomToken } from './core/ids.ts';
 import { buildApp } from './http/app.ts';
 import { isSetupDone } from './application/auth.ts';
-import { createBackup } from './application/backup.ts';
+import { createBackup, localDay } from './application/backup.ts';
 import { writeLauncherConfig } from './application/system.ts';
 import { reconcileAssets } from './application/holds.ts';
 
@@ -92,8 +92,7 @@ async function main(): Promise<void> {
   // dọn log cũ (giữ 14 file)
   const logs = fs.readdirSync(path.join(dataDir, 'logs')).filter((f) => f.endsWith('.log')).sort();
   for (const f of logs.slice(0, Math.max(0, logs.length - 14))) fs.rmSync(path.join(dataDir, 'logs', f), { force: true });
-  const day = new Date().toISOString().slice(0, 10).replace(/-/g, '');
-  const logFile = path.join(dataDir, 'logs', `server-${day}.log`);
+  const logFile = path.join(dataDir, 'logs', `server-${localDay()}.log`);
 
   const dbPath = path.join(dataDir, 'costume.db');
   const isNew = !fs.existsSync(dbPath);
