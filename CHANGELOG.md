@@ -1,5 +1,9 @@
 # Nhật ký thay đổi
 
+## 0.1.1 — 2026-12-20 (Hướng dẫn trong phần mềm)
+- Hành trình hướng dẫn liền mạch qua 11 màn (Tổng quan → Cài đặt cửa hàng → Mẫu & bảng giá → Hiện vật → Khách hàng → Lịch đồ → Tạo đơn thuê → Giao / nhận đồ → Giặt / sửa → Ca & tiền mặt → Báo cáo); nút ❓ "Từ màn này đến hết" / "Chỉ màn này"; trang Hướng dẫn xem từ đầu hoặc tiếp tục từ chỗ dừng.
+- Bỏ qua màn / bước không có quyền, bộ đếm "Màn x/y · Bước a/b"; khung hướng dẫn theo màu chủ đạo. Xem docs/release-notes/v0.1.1.md.
+
 ## 0.1.0 — 2026-12-16 (HOLO Costume: lõi lịch cho thuê trang phục)
 - Sản phẩm mới dựng từ khuôn HOLO Car Rental: bỏ xe, km, xăng, giấy tờ xe, sự cố; thêm mẫu trang phục nhiều size / màu, hiện vật có mã QR, bộ trang phục, đơn nhiều món (trả từng phần, đổi size), lịch đồ chống trùng có thời gian giặt, giặt / sửa giữa hai lượt thuê, bồi thường bẩn / hỏng / mất / thiếu phụ kiện, bán thanh lý, khách hàng có số đo, báo cáo theo mẫu và từng hiện vật. Chi tiết: `docs/release-notes/v0.1.0.md`.
 - Đánh lại số phiên bản từ 0.1.0. Các mục dưới đây là lịch sử của khuôn gốc HOLO POS.
