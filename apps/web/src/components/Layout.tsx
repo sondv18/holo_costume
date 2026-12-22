@@ -29,7 +29,7 @@ import {
 import type { Permission } from '@costume/shared';
 import { api } from '../lib/api.ts';
 import { useApp } from '../lib/store.ts';
-import { roleLabel } from '../lib/format.ts';
+import { dt, roleLabel } from '../lib/format.ts';
 import { t } from '../lib/i18n.ts';
 import { cx } from './ui.tsx';
 import { LangSwitch } from './LangSwitch.tsx';
@@ -328,7 +328,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">
         {health.data?.clockWarning && (
           <div className="no-print flex items-center gap-2 bg-amber-500 px-4 py-2 text-sm font-semibold text-white">
-            <AlertTriangle size={16} /> {health.data.clockWarning}
+            <AlertTriangle size={16} /> {t('Giờ máy tính đang sớm hơn giao dịch gần nhất ({time}). Hãy kiểm tra ngày giờ hệ thống.', { time: dt(health.data.clockWarning.maxTxnTime) })}
           </div>
         )}
         {/* Điện thoại: thanh trên cùng để mở menu */}
