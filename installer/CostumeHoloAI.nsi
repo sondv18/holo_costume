@@ -1,6 +1,6 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
 ; Bộ cài HOLO Costume - cài theo người dùng (không cần quyền Administrator)
-; Build: makensis /DVERSION=0.1.3 /DSRCDIR=..\release\CostumeHoloAI /DOUTFILE=..\release\CostumeHoloAI-0.1.3-Setup.exe CostumeHoloAI.nsi
+; Build: makensis /DVERSION=0.1.4 /DSRCDIR=..\release\CostumeHoloAI /DOUTFILE=..\release\CostumeHoloAI-0.1.4-Setup.exe CostumeHoloAI.nsi
 Unicode true
 ManifestDPIAware true
 RequestExecutionLevel user

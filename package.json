@@ -1,6 +1,6 @@
 {
   "name": "costume-holoai",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "private": true,
   "type": "module",
   "description": "HOLO Costume - quản lý cửa hàng, studio cho thuê trang phục: mã từng hiện vật, lịch đồ chống trùng có thời gian giặt, cọc, bàn giao, trả từng phần, bồi thường. Chạy trên 1 máy Windows hoặc trên VPS",
