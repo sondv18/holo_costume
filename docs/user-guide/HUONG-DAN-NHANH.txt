@@ -7,6 +7,8 @@ HOLO Costume - HƯỚNG DẪN NHANH
      Sao lưu ngay / Mở thư mục dữ liệu / Mở bằng trình duyệt / Thoát.
    - Lần đầu: nhập tên cửa hàng, tạo tài khoản chủ (mật khẩu + mã PIN),
      đọc và tích ô đồng ý điều khoản. Có thể bật dữ liệu mẫu để làm quen.
+   - Quên mật khẩu chủ/quản trị: chuột phải biểu tượng khay > Đặt lại mật khẩu.
+     Dữ liệu giữ nguyên, không cần cài lại.
 
 2. CHUẨN BỊ
    - Kho đồ > Mẫu & bảng giá: mỗi mẫu có giá giờ / ngày / tuần, cọc, phí quá
