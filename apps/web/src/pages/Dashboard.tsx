@@ -7,13 +7,14 @@ import { useApp } from '../lib/store.ts';
 import { t, tMsg } from '../lib/i18n.ts';
 import { OnboardingChecklist } from '../onboarding/index.ts';
 import { Alert, Card, Loading, PageHeader, Stat } from '../components/ui.tsx';
+import { UpdateButton, type UpdateCheck } from '../components/UpdateButton.tsx';
 
 export default function Dashboard() {
   const can = useApp((s) => s.can);
   const me = useApp((s) => s.me)!;
   const q = useQuery({ queryKey: ['dashboard'], queryFn: () => api.get('/reports/dashboard'), refetchInterval: 60_000 });
   const info = useQuery({ queryKey: ['system-info'], queryFn: () => api.get('/system/info') });
-  const upd = useQuery({ queryKey: ['update-check'], queryFn: () => api.get('/system/update-check'), staleTime: 6 * 3600_000 });
+  const upd = useQuery({ queryKey: ['update-check'], queryFn: () => api.get<UpdateCheck>('/system/update-check'), staleTime: 6 * 3600_000 });
   const d = q.data;
 
   return (
@@ -33,10 +34,11 @@ export default function Dashboard() {
         {info.data?.backup?.lastExternalError && can('backup.create') && <Alert kind="error">{t('Sao lưu ra thư mục ngoài lỗi: {error}', { error: tMsg(info.data.backup.lastExternalError) })}</Alert>}
         {upd.data?.newer && (
           <Alert kind="info">
-            {t('Có phiên bản mới {version}.', { version: upd.data.latest })}{' '}
+            {t('Có phiên bản mới {version}.', { version: upd.data.latest ?? '' })}{' '}
             <a className="font-semibold underline" href={upd.data.url} target="_blank" rel="noreferrer">
               {t('Xem chi tiết')}
             </a>
+            <UpdateButton info={upd.data} />
           </Alert>
         )}
       </div>

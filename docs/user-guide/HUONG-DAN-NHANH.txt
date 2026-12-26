@@ -9,6 +9,8 @@ HOLO Costume - HƯỚNG DẪN NHANH
      đọc và tích ô đồng ý điều khoản. Có thể bật dữ liệu mẫu để làm quen.
    - Quên mật khẩu chủ/quản trị: chuột phải biểu tượng khay > Đặt lại mật khẩu.
      Dữ liệu giữ nguyên, không cần cài lại.
+   - Có bản mới: phần mềm hiện thông báo, chủ bấm Cập nhật ngay. Phần mềm tự tải,
+     sao lưu rồi mở bộ cài. Dữ liệu giữ nguyên. Cần có mạng.
 
 2. CHUẨN BỊ
    - Kho đồ > Mẫu & bảng giá: mỗi mẫu có giá giờ / ngày / tuần, cọc, phí quá
