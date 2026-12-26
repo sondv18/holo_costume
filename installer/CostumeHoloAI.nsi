@@ -1,6 +1,6 @@
-; SPDX-License-Identifier: GPL-3.0-or-later
+﻿; SPDX-License-Identifier: GPL-3.0-or-later
 ; Bộ cài HOLO Costume - cài theo người dùng (không cần quyền Administrator)
-; Build: makensis /DVERSION=0.1.6 /DSRCDIR=..\release\CostumeHoloAI /DOUTFILE=..\release\CostumeHoloAI-0.1.6-Setup.exe CostumeHoloAI.nsi
+; Build: makensis /DVERSION=0.1.7 /DSRCDIR=..\release\CostumeHoloAI /DOUTFILE=..\release\CostumeHoloAI-0.1.7-Setup.exe CostumeHoloAI.nsi
 Unicode true
 ManifestDPIAware true
 RequestExecutionLevel user
@@ -46,16 +46,26 @@ VIAddVersionKey /LANG=${LANG_VIETNAMESE} "FileVersion" "${VERSION}"
 VIAddVersionKey /LANG=${LANG_VIETNAMESE} "LegalCopyright" "GPL-3.0-or-later"
 VIAddVersionKey /LANG=${LANG_VIETNAMESE} "FileDescription" "Bo cai ${APPNAME}"
 
-Function .onInit
-  ; Nếu ứng dụng đang chạy thì yêu cầu thoát trước (dữ liệu nằm ngoài thư mục cài, không bị ghi đè)
-  FindWindow $0 "" "HOLO Costume"
-  ${If} $0 = 0
-    FindWindow $0 "" "POS HoloAI" ; bản cũ trước khi đổi tên
-  ${EndIf}
-  ${If} $0 <> 0
-    MessageBox MB_OK|MB_ICONEXCLAMATION "HOLO Costume đang chạy. Hãy thoát ứng dụng (chuột phải biểu tượng ở khay hệ thống > Thoát) rồi chạy lại bộ cài."
+; Nhận biết ứng dụng đang chạy bằng khóa của chính nó, không dựa vào tiêu đề cửa sổ
+; (trang web đang mở có thể trùng tên, còn ứng dụng thu xuống khay thì không có cửa sổ)
+!macro WaitAppClosed
+  ${Do}
+    System::Call 'kernel32::OpenMutexW(i 0x100000, i 0, w "Local\CostumeHoloAI_Launcher") p .r0'
+    ${If} $0 P= 0
+      ${ExitDo}
+    ${EndIf}
+    System::Call 'kernel32::CloseHandle(p r0)'
+    MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "HOLO Costume đang chạy.$\n$\nBấm chuột phải biểu tượng HOLO Costume cạnh đồng hồ Windows, chọn Thoát, rồi bấm Thử lại (Retry)." /SD IDCANCEL IDRETRY +2
     Abort
-  ${EndIf}
+  ${Loop}
+!macroend
+
+Function .onInit
+  !insertmacro WaitAppClosed
+FunctionEnd
+
+Function un.onInit
+  !insertmacro WaitAppClosed
 FunctionEnd
 
 Section "Install"
